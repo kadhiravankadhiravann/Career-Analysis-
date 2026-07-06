@@ -1,0 +1,5 @@
+BREVO_SENDER_EMAIL=sysadmin@jit.ac.in
+BREVO_API_KEY=xsmtpsib-a040ba7e61e2fd383a10e29dcf4d83a224248da213768b049f7232a8a9bba648-wwrMBBSNudpyrh9x
+WHATSAPP_PHONE_NUMBER_ID=your_phone_number_id_from_meta
+WHATSAPP_ACCESS_TOKEN=your_temporary_or_permanent_access_token_from_meta
+DEFAULT_COUNTRY_CODE=91

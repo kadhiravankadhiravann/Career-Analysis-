@@ -1,0 +1,63 @@
+3# =====================================================================================
+# HOW TO USE THIS FILE
+# 1. Copy this file into the SAME folder as your app: D:\new_project
+# 2. Rename the copy to exactly: .Renviron   (no ".template", starts with a dot)
+# 3. Fill in the real values below (delete the YOUR_... placeholders)
+# 4. Save it, then fully RESTART R (close and reopen, or Session > Restart R in
+#    RStudio) - environment files are only read when R starts, not on re-run.
+# 5. Open the app -> go to "Send My Details" -> the status badges at the top will
+#    turn green once everything is filled in correctly.
+#
+# This file should never be shared or committed to git - it contains secrets.
+# =====================================================================================
+
+
+# --------------------------------------------------------------------------------
+# GMAIL - powers the "Send Details to My Gmail ID" button
+# --------------------------------------------------------------------------------
+# GMAIL_SENDER: the Gmail address the report will be sent FROM.
+GMAIL_SENDER=your_real_gmail_address@gmail.com
+
+# GMAIL_APP_PW: a 16-character Gmail "App Password" (NOT your normal Gmail password).
+# Steps to get one:
+#   a) Go to https://myaccount.google.com/security
+#   b) Turn on "2-Step Verification" if it isn't already on
+#   c) Go to https://myaccount.google.com/apppasswords
+#   d) Create a new app password (name it anything, e.g. "CareerApp")
+#   e) Google shows you a 16-character code like: abcd efgh ijkl mnop
+#   f) Paste it below with NO spaces:
+GMAIL_APP_PW=your16characterapppassword
+
+# Also required (run this once in R, not in this file):
+#   install.packages("blastula")
+
+
+# --------------------------------------------------------------------------------
+# WHATSAPP - powers the "Send via WhatsApp" button
+# Requires a free Meta developer account. Steps:
+#   a) Go to https://developers.facebook.com -> Log in -> "My Apps" -> Create App
+#   b) Choose "Business" as the app type
+#   c) In the app dashboard, click "Add Product" -> find "WhatsApp" -> Set Up
+#   d) On the WhatsApp > API Setup page you'll see:
+#        - a "Phone number ID"      -> paste into WHATSAPP_PHONE_NUMBER_ID below
+#        - a "Temporary access token" -> paste into WHATSAPP_ACCESS_TOKEN below
+#          (this temporary token expires in 24 hours - fine for testing; for a
+#          permanent token you'd set up a "System User" under Business Settings)
+#   e) Still on that page, under "To", add the recipient's WhatsApp number and
+#      verify it with the OTP Meta sends - this step is REQUIRED while your Meta
+#      app is in test/sandbox mode, or sends will fail even with valid credentials.
+# --------------------------------------------------------------------------------
+WHATSAPP_PHONE_NUMBER_ID=your_phone_number_id_from_meta
+WHATSAPP_ACCESS_TOKEN=your_temporary_or_permanent_access_token_from_meta
+
+# Country code used to complete phone numbers stored without one (default: India = 91)
+DEFAULT_COUNTRY_CODE=91
+
+
+# --------------------------------------------------------------------------------
+# GOOGLE SIGN-IN (optional) - only needed if you use the "Continue with Google"
+# login button. Safe to leave as-is if you're not using that feature.
+# --------------------------------------------------------------------------------
+GOOGLE_CLIENT_ID=YOUR_CLIENT_ID.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=YOUR_CLIENT_SECRET
+GOOGLE_REDIRECT_URI=http://127.0.0.1:5709/
